@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Certificate Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --bg-color: #FDF5E6;
+            --text-color: #333;
+            --border-color: #B8860B;
+            --accent-color: #DAA520;
+            --card-bg: #FFFAF0;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            
+            --cert-bg: #FDF5E6;
+            --cert-border: #8B4513;
+            --cert-accent: #D4AF37;
+            --cert-text: #2C1810;
+        }
+
+        [data-theme="biscuit"] {
+            --primary-color: #C4A35A;
+            --secondary-color: #B8956E;
+            --bg-color: #F5E6D3;
+            --border-color: #9B7653;
+            --accent-color: #D4A574;
+            --card-bg: #FFF8F0;
+            --cert-bg: #FBF4E9;
+            --cert-border: #9B7653;
+            --cert-accent: #C4A35A;
+        }
+
+        [data-theme="light"] {
+            --primary-color: #6B8E9F;
+            --secondary-color: #8BA9B8;
+            --bg-color: #F8FBFC;
+            --border-color: #7FA3B5;
+            --accent-color: #A0C4D4;
+            --card-bg: #FFFFFF;
+            --cert-bg: #FAFEFF;
+            --cert-border: #6B8E9F;
+            --cert-accent: #8BA9B8;
+        }
+
+        [data-theme="royal-blue"] {
+            --primary-color: #1E3A5F;
+            --secondary-color: #2E5077;
+            --bg-color: #E8EEF4;
+            --border-color: #1E3A5F;
+            --accent-color: #C9A227;
+            --card-bg: #F5F8FB;
+            --cert-bg: #F0F4F8;
+            --cert-border: #1E3A5F;
+            --cert-accent: #C9A227;
+        }
+
+        [data-theme="emerald"] {
+            --primary-color: #065F46;
+            --secondary-color: #047857;
+            --bg-color: #ECFDF5;
+            --border-color: #065F46;
+            --accent-color: #D4AF37;
+            --card-bg: #F0FDF9;
+            --cert-bg: #F0FDF4;
+            --cert-border: #065F46;
+            --cert-accent: #D4AF37;
+        }
+
+        [data-theme="burgundy"] {
+            --primary-color: #722F37;
+            --secondary-color: #8B3A42;
+            --bg-color: #FDF2F4;
+            --border-color: #722F37;
+            --accent-color: #D4A574;
+            --card-bg: #FFF5F6;
+            --cert-bg: #FDF8F8;
+            --cert-border: #722F37;
+            --cert-accent: #D4A574;
+        }
+
+        [data-theme="navy-gold"] {
+            --primary-color: #0C1445;
+            --secondary-color: #1A237E;
+            --bg-color: #E8EAF6;
+            --border-color: #0C1445;
+            --accent-color: #FFD700;
+            --card-bg: #F5F6FC;
+            --cert-bg: #F5F6FA;
+            --cert-border: #0C1445;
+            --cert-accent: #FFD700;
+        }
+
+        [data-theme="olive"] {
+            --primary-color: #5D5E0F;
+            --secondary-color: #6B702A;
+            --bg-color: #FAFCE8;
+            --border-color: #5D5E0F;
+            --accent-color: #B8860B;
+            --card-bg: #FCFDE8;
+            --cert-bg: #FAFCE8;
+            --cert-border: #5D5E0F;
+            --cert-accent: #B8860B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-brand {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .nav-brand svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0 1rem;
+            gap: 2px;
+        }
+
+        .nav-tab {
+            padding: 0.7rem 1rem;
+            color: rgba(255,255,255,0.85);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 8px 8px 0 0;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+
+        .nav-tab.active {
+            background: var(--bg-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .home-hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--card-bg), var(--bg-color));
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 2px solid var(--border-color);
+        }
+
+        .home-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .home-hero p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .cert-card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .cert-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1200px) {
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-panel {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .form-panel h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .preview-panel {
+            background: #f0f0f0;
+            border-radius: 15px;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+        }
+
+        .preview-panel h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .preview-options {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .preview-options select {
+            padding: 0.5rem 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            background: white;
+        }
+
+        .certificate-wrapper {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            overflow: auto;
+            max-height: 70vh;
+        }
+
+        .certificate {
+            width: 210mm;
+            min-height: 297mm;
+            background: var(--cert-bg);
+            margin: 0 auto;
+            position: relative;
+            padding: 12mm;
+            font-family: 'Playfair Display', serif;
+            color: var(--cert-text);
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .certificate.mini {
+            width: 180mm;
+            min-height: 130mm;
+            padding: 8mm;
+        }
+
+        .certificate.mini .cert-title h1 {
+            font-size: 32px;
+        }
+
+        .certificate.mini .cert-recipient {
+            font-size: 22px;
+        }
+
+        .cert-border {
+            position: absolute;
+            top: 6mm;
+            left: 6mm;
+            right: 6mm;
+            bottom: 6mm;
+            border: 3px solid var(--cert-border);
+            pointer-events: none;
+        }
+
+        .cert-border::before {
+            content: '';
+            position: absolute;
+            top: 2mm;
+            left: 2mm;
+            right: 2mm;
+            bottom: 2mm;
+            border: 1px solid var(--cert-accent);
+        }
+
+        .cert-border::after {
+            content: '';
+            position: absolute;
+            top: 4mm;
+            left: 4mm;
+            right: 4mm;
+            bottom: 4mm;
+            border: 2px double var(--cert-border);
+        }
+
+        .corner-decor {
+            position: absolute;
+            width: 25mm;
+            height: 25mm;
+            opacity: 0.7;
+        }
+
+        .corner-decor.top-left {
+            top: 8mm;
+            left: 8mm;
+            border-top: 4px solid var(--cert-accent);
+            border-left: 4px solid var(--cert-accent);
+        }
+
+        .corner-decor.top-right {
+            top: 8mm;
+            right: 8mm;
+            border-top: 4px solid var(--cert-accent);
+            border-right: 4px solid var(--cert-accent);
+        }
+
+        .corner-decor.bottom-left {
+            bottom: 8mm;
+            left: 8mm;
+            border-bottom: 4px solid var(--cert-accent);
+            border-left: 4px solid var(--cert-accent);
+        }
+
+        .corner-decor.bottom-right {
+            bottom: 8mm;
+            right: 8mm;
+            border-bottom: 4px solid var(--cert-accent);
+            border-right: 4px solid var(--cert-accent);
+        }
+
+        .side-decor {
+            position: absolute;
+            width: 4mm;
+            background: linear-gradient(to bottom, transparent, var(--cert-accent), transparent);
+            opacity: 0.4;
+        }
+
+        .side-decor.left {
+            left: 3mm;
+            top: 40mm;
+            bottom: 40mm;
+        }
+
+        .side-decor.right {
+            right: 3mm;
+            top: 40mm;
+            bottom: 40mm;
+        }
+
+        .cert-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.04;
+            font-size: 70px;
+            font-weight: bold;
+            color: var(--cert-border);
+            white-space: nowrap;
+            pointer-events: none;
+            font-family: 'Cinzel', serif;
+        }
+
+        .cert-logo-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120mm;
+            height: 120mm;
+            opacity: 0.08;
+            pointer-events: none;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .cert-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 15% 15%, var(--cert-border) 1px, transparent 1px),
+                radial-gradient(circle at 85% 85%, var(--cert-border) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, var(--cert-border) 0.5px, transparent 0.5px);
+            background-size: 15mm 15mm;
+            pointer-events: none;
+        }
+
+        .cert-header {
+            text-align: center;
+            margin-bottom: 5mm;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cert-logo {
+            width: 22mm;
+            height: 22mm;
+            object-fit: contain;
+            margin-bottom: 3mm;
+        }
+
+        .cert-school-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--cert-border);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2mm;
+            font-family: 'Cinzel', serif;
+        }
+
+        .cert-school-address {
+            font-size: 11px;
+            color: #555;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .cert-title {
+            text-align: center;
+            margin: 8mm 0;
+            position: relative;
+        }
+
+        .cert-title h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            color: var(--cert-border);
+            margin-bottom: 2mm;
+        }
+
+        .cert-title-line {
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--cert-accent), transparent);
+            margin: 0 auto;
+        }
+
+        .cert-body {
+            text-align: center;
+            padding: 3mm 12mm;
+            line-height: 1.8;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cert-recipient {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--cert-border);
+            border-bottom: 2px solid var(--cert-accent);
+            display: inline-block;
+            padding: 0 8mm;
+            margin: 2mm 0;
+            font-family: 'Cinzel', serif;
+        }
+
+        .cert-details {
+            margin: 6mm 0;
+            text-align: left;
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+        }
+
+        .cert-details-row {
+            display: flex;
+            margin-bottom: 2mm;
+            align-items: baseline;
+        }
+
+        .cert-details-label {
+            min-width: 38mm;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .cert-details-value {
+            flex: 1;
+            border-bottom: 1px dotted var(--cert-border);
+            padding-bottom: 1mm;
+            color: var(--cert-text);
+            font-weight: 600;
+        }
+
+        .cert-message {
+            font-style: italic;
+            font-size: 13px;
+            color: #444;
+            margin: 6mm 0;
+            padding: 4mm;
+            background: rgba(212, 175, 55, 0.08);
+            border-radius: 5px;
+            line-height: 1.6;
+        }
+
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12mm;
+            padding: 0 8mm;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cert-signature {
+            text-align: center;
+            min-width: 45mm;
+        }
+
+        .cert-signature-line {
+            width: 45mm;
+            height: 1px;
+            background: var(--cert-text);
+            margin: 12mm auto 2mm;
+        }
+
+        .cert-signature-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--cert-text);
+        }
+
+        .cert-signature-name {
+            font-size: 10px;
+            color: #666;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .cert-date-place {
+            text-align: center;
+            margin-top: 8mm;
+            font-size: 11px;
+            color: #555;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .cert-seal {
+            position: absolute;
+            bottom: 20mm;
+            right: 20mm;
+            width: 22mm;
+            height: 22mm;
+            border: 3px solid var(--cert-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7px;
+            text-align: center;
+            color: var(--cert-accent);
+            font-weight: bold;
+            opacity: 0.6;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .settings-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+        }
+
+        .settings-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .logo-upload {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .logo-preview {
+            width: 100px;
+            height: 100px;
+            border: 2px dashed var(--border-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: white;
+        }
+
+        .logo-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-preview-placeholder {
+            color: #999;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .theme-option {
+            padding: 0.8rem 0.5rem;
+            border: 3px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .theme-option:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-option.active {
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .theme-option.brown { background: linear-gradient(135deg, #FDF5E6, #DEB887); }
+        .theme-option.biscuit { background: linear-gradient(135deg, #F5E6D3, #D4A574); }
+        .theme-option.light { background: linear-gradient(135deg, #F8FBFC, #A0C4D4); }
+        .theme-option.royal-blue { background: linear-gradient(135deg, #E8EEF4, #1E3A5F); color: white; }
+        .theme-option.emerald { background: linear-gradient(135deg, #ECFDF5, #065F46); color: white; }
+        .theme-option.burgundy { background: linear-gradient(135deg, #FDF2F4, #722F37); color: white; }
+        .theme-option.navy-gold { background: linear-gradient(135deg, #E8EAF6, #0C1445); color: white; }
+        .theme-option.olive { background: linear-gradient(135deg, #FAFCE8, #5D5E0F); color: white; }
+
+        .theme-option span {
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: block;
+        }
+
+        .customization-group {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .customization-group h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        .slider-group {
+            margin-bottom: 0.8rem;
+        }
+
+        .slider-group label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .slider-group input[type="range"] {
+            width: 100%;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Print Styles */
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                background: white !important;
+            }
+
+            .navbar, .form-panel, .preview-options, .btn, 
+            .nav-tabs, .nav-brand, .main-container > *:not(.page.active),
+            .form-container > .form-panel, h2:has(.btn), .preview-panel > h2 {
+                display: none !important;
+            }
+
+            .page {
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .main-container {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: none !important;
+            }
+
+            .form-container {
+                display: block !important;
+            }
+
+            .preview-panel {
+                background: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .certificate-wrapper {
+                background: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+                max-height: none !important;
+            }
+
+            .certificate {
+                margin: 0 !important;
+                box-shadow: none !important;
+                page-break-after: always;
+                width: 100% !important;
+                max-width: 210mm !important;
+                min-height: auto !important;
+            }
+
+            .certificate.mini {
+                max-width: 180mm !important;
+            }
+
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                justify-content: center;
+            }
+
+            .nav-tab {
+                padding: 0.5rem 0.6rem;
+                font-size: 0.75rem;
+            }
+
+            .form-row, .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .certificate-wrapper {
+                overflow-x: auto;
+            }
+
+            .certificate {
+                transform: scale(0.45);
+                transform-origin: top left;
+            }
+
+            .home-hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .theme-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+            </svg>
+            School Certificate System
+        </div>
+        <ul class="nav-tabs">
+            <li class="nav-tab active" data-page="home">🏠 Home</li>
+            <li class="nav-tab" data-page="birth">📋 Birth</li>
+            <li class="nav-tab" data-page="struckoff">📤 Struck-Off</li>
+            <li class="nav-tab" data-page="excellence">🏆 Excellence</li>
+            <li class="nav-tab" data-page="sports">🏅 Sports</li>
+            <li class="nav-tab" data-page="performance">⭐ Performance</li>
+            <li class="nav-tab" data-page="teacher">👨‍🏫 Teacher</li>
+            <li class="nav-tab" data-page="appreciation">🎖 Appreciation</li>
+            <li class="nav-tab" data-page="settings">⚙️ Settings</li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        <!-- Home Page -->
+        <div id="page-home" class="page active">
+            <div class="home-hero">
+                <h1>📜 Certificate Management System</h1>
+                <p>Generate professional, print-ready certificates for students and teachers. Customize school information, choose themes, and create official documents with ease.</p>
+            </div>
+            
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-color); margin-bottom: 1rem;">Available Certificates</h2>
+            
+            <div class="cert-grid">
+                <div class="cert-card" onclick="navigateTo('birth')">
+                    <div class="cert-card-icon">📋</div>
+                    <h3>Birth Certificate</h3>
+                    <p>Official student birth registration</p>
+                </div>
+                <div class="cert-card" onclick="navigateTo('struckoff')">
+                    <div class="cert-card-icon">📤</div>
+                    <h3>Struck-Off Certificate</h3>
+                    <p>Student removal documentation</p>
+                </div>
+                <div class="cert-card" onclick="navigateTo('excellence')">
+                    <div class="cert-card-icon">🏆</div>
+                    <h3>Excellence Certificate</h3>
+                    <p>Academic excellence award</p>
+                </div>
+                <div class="cert-card" onclick="navigateTo('sports')">
+                    <div class="cert-card-icon">🏅</div>
+                    <h3>Sports Certificate</h3>
+                    <p>Sports achievements</p>
+                </div>
+                <div class="cert-card" onclick="navigateTo('performance')">
+                    <div class="cert-card-icon">⭐</div>
+                    <h3>Best Performance</h3>
+                    <p>Outstanding performance award</p>
+                </div>
+                <div class="cert-card" onclick="navigateTo('teacher')">
+                    <div class="cert-card-icon">👨‍🏫</div>
+                    <h3>Best Teacher</h3>
+                    <p>Teacher excellence award</p>
+                </div>
+                <div class="cert-card" onclick="navigateTo('appreciation')">
+                    <div class="cert-card-icon">🎖</div>
+                    <h3>Appreciation</h3>
+                    <p>General appreciation certificate</p>
+                </div>
+                <div class="cert-card" onclick="navigateTo('settings')">
+                    <div class="cert-card-icon">⚙️</div>
+                    <h3>Settings</h3>
+                    <p>Configure school details</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Birth Certificate Page -->
+        <div id="page-birth" class="page">
+            <div class="form-container">
+                <div class="form-panel">
+                    <h2>📋 Birth Certificate Details</h2>
+                    <form id="birthForm">
+                        <div class="form-group">
+                            <label>Student Full Name *</label>
+                            <input type="text" id="birth_studentName" required placeholder="Enter student's full name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Father's Name *</label>
+                                <input type="text" id="birth_fatherName" required placeholder="Father's name">
+                            </div>
+                            <div class="form-group">
+                                <label>Mother's Name</label>
+                                <input type="text" id="birth_motherName" placeholder="Mother's name">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date of Birth *</label>
+                                <input type="date" id="birth_dob" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Place of Birth</label>
+                                <input type="text" id="birth_pob" placeholder="City/Town">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Registration Number *</label>
+                                <input type="text" id="birth_regNo" required placeholder="e.g., BR-2024-001">
+                            </div>
+                            <div class="form-group">
+                                <label>Class/Grade</label>
+                                <input type="text" id="birth_class" placeholder="e.g., Grade 5">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Issue Date *</label>
+                                <input type="date" id="birth_issueDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Place of Issue</label>
+                                <input type="text" id="birth_issuePlace" placeholder="City name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Issuing Authority</label>
+                            <input type="text" id="birth_authority" placeholder="Principal's name">
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary" onclick="generateCertificate('birth')">🔄 Generate</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm('birth')">↺ Reset</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="preview-panel">
+                    <h2>Preview <button class="btn btn-success" onclick="printCertificate('birth')">🖨️ Print</button></h2>
+                    <div class="preview-options">
+                        <select id="birth_size" onchange="updateCertSize('birth')">
+                            <option value="a4">A4 Size</option>
+                            <option value="mini">Mini Certificate</option>
+                        </select>
+                        <select id="birth_theme" onchange="updateCertTheme('birth')">
+                            <option value="brown">Fade Brown</option>
+                            <option value="biscuit">Biscuit</option>
+                            <option value="light">Light</option>
+                            <option value="royal-blue">Royal Blue</option>
+                            <option value="emerald">Emerald</option>
+                            <option value="burgundy">Burgundy</option>
+                            <option value="navy-gold">Navy Gold</option>
+                            <option value="olive">Olive</option>
+                        </select>
+                    </div>
+                    <div class="certificate-wrapper" id="birth_wrapper">
+                        <div class="certificate" id="birth_certificate"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Struck-Off Certificate Page -->
+        <div id="page-struckoff" class="page">
+            <div class="form-container">
+                <div class="form-panel">
+                    <h2>📤 Struck-Off Certificate Details</h2>
+                    <form id="struckoffForm">
+                        <div class="form-group">
+                            <label>Student Full Name *</label>
+                            <input type="text" id="struckoff_studentName" required placeholder="Enter student's full name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Father's Name *</label>
+                                <input type="text" id="struckoff_fatherName" required placeholder="Father's name">
+                            </div>
+                            <div class="form-group">
+                                <label>Roll Number</label>
+                                <input type="text" id="struckoff_rollNo" placeholder="Roll number">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Class/Grade *</label>
+                                <input type="text" id="struckoff_class" required placeholder="e.g., Grade 10">
+                            </div>
+                            <div class="form-group">
+                                <label>Section</label>
+                                <input type="text" id="struckoff_section" placeholder="e.g., A">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Admission Date</label>
+                                <input type="date" id="struckoff_admissionDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Struck-Off Date *</label>
+                                <input type="date" id="struckoff_struckDate" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Reason for Struck-Off *</label>
+                            <select id="struckoff_reason" required onchange="toggleCustomReason()">
+                                <option value="">Select Reason</option>
+                                <option value="Transfer to another school">Transfer to another school</option>
+                                <option value="Relocation of family">Relocation of family</option>
+                                <option value="Completion of education">Completion of education</option>
+                                <option value="Parent's request">Parent's request</option>
+                                <option value="Long absence without information">Long absence without information</option>
+                                <option value="Non-payment of fees">Non-payment of fees</option>
+                                <option value="Misbehavior / Misconduct">Misbehavior / Misconduct</option>
+                                <option value="Violation of school rules">Violation of school rules</option>
+                                <option value="Academic underperformance">Academic underperformance</option>
+                                <option value="Health reasons">Health reasons</option>
+                                <option value="Disciplinary action">Disciplinary action</option>
+                                <option value="Bullying / Harassment">Bullying / Harassment</option>
+                                <option value="Cheating in examination">Cheating in examination</option>
+                                <option value="Damage to school property">Damage to school property</option>
+                                <option value="Other">Other (Specify)</option>
+                            </select>
+                        </div>
+                        <div class="form-group hidden" id="customReasonGroup">
+                            <label>Specify Reason *</label>
+                            <input type="text" id="struckoff_customReason" placeholder="Enter specific reason">
+                        </div>
+                        <div class="form-group">
+                            <label>Remarks / Additional Notes</label>
+                            <textarea id="struckoff_remarks" rows="2" placeholder="Additional remarks"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Issue Date *</label>
+                                <input type="date" id="struckoff_issueDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Issuing Authority</label>
+                                <input type="text" id="struckoff_authority" placeholder="Principal's name">
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary" onclick="generateCertificate('struckoff')">🔄 Generate</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm('struckoff')">↺ Reset</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="preview-panel">
+                    <h2>Preview <button class="btn btn-success" onclick="printCertificate('struckoff')">🖨️ Print</button></h2>
+                    <div class="preview-options">
+                        <select id="struckoff_size" onchange="updateCertSize('struckoff')">
+                            <option value="a4">A4 Size</option>
+                            <option value="mini">Mini Certificate</option>
+                        </select>
+                        <select id="struckoff_theme" onchange="updateCertTheme('struckoff')">
+                            <option value="brown">Fade Brown</option>
+                            <option value="biscuit">Biscuit</option>
+                            <option value="light">Light</option>
+                            <option value="royal-blue">Royal Blue</option>
+                            <option value="emerald">Emerald</option>
+                            <option value="burgundy">Burgundy</option>
+                            <option value="navy-gold">Navy Gold</option>
+                            <option value="olive">Olive</option>
+                        </select>
+                    </div>
+                    <div class="certificate-wrapper" id="struckoff_wrapper">
+                        <div class="certificate" id="struckoff_certificate"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Excellence Certificate Page -->
+        <div id="page-excellence" class="page">
+            <div class="form-container">
+                <div class="form-panel">
+                    <h2>🏆 Excellence Certificate Details</h2>
+                    <form id="excellenceForm">
+                        <div class="form-group">
+                            <label>Recipient Name *</label>
+                            <input type="text" id="excellence_name" required placeholder="Student's full name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Father's Name</label>
+                                <input type="text" id="excellence_fatherName" placeholder="Father's name">
+                            </div>
+                            <div class="form-group">
+                                <label>Roll Number</label>
+                                <input type="text" id="excellence_rollNo" placeholder="Roll number">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Class/Grade *</label>
+                                <input type="text" id="excellence_class" required placeholder="e.g., Grade 10">
+                            </div>
+                            <div class="form-group">
+                                <label>Academic Session *</label>
+                                <input type="text" id="excellence_session" required placeholder="e.g., 2023-2024">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Excellence Category *</label>
+                            <select id="excellence_category" required>
+                                <option value="">Select Category</option>
+                                <option value="Academic Excellence">Academic Excellence</option>
+                                <option value="Overall Excellence">Overall Excellence</option>
+                                <option value="Subject Excellence">Subject Excellence</option>
+                                <option value="Co-curricular Excellence">Co-curricular Excellence</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Achievement Details</label>
+                            <input type="text" id="excellence_achievement" placeholder="e.g., Secured 1st Position">
+                        </div>
+                        <div class="form-group">
+                            <label>Appreciation Message</label>
+                            <textarea id="excellence_message" rows="3">has demonstrated exceptional academic performance and outstanding dedication to studies, making us proud with their remarkable achievements.</textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Issue Date *</label>
+                                <input type="date" id="excellence_issueDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Issuing Authority</label>
+                                <input type="text" id="excellence_authority" placeholder="Principal's name">
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary" onclick="generateCertificate('excellence')">🔄 Generate</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm('excellence')">↺ Reset</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="preview-panel">
+                    <h2>Preview <button class="btn btn-success" onclick="printCertificate('excellence')">🖨️ Print</button></h2>
+                    <div class="preview-options">
+                        <select id="excellence_size" onchange="updateCertSize('excellence')">
+                            <option value="a4">A4 Size</option>
+                            <option value="mini">Mini Certificate</option>
+                        </select>
+                        <select id="excellence_theme" onchange="updateCertTheme('excellence')">
+                            <option value="brown">Fade Brown</option>
+                            <option value="biscuit">Biscuit</option>
+                            <option value="light">Light</option>
+                            <option value="royal-blue">Royal Blue</option>
+                            <option value="emerald">Emerald</option>
+                            <option value="burgundy">Burgundy</option>
+                            <option value="navy-gold">Navy Gold</option>
+                            <option value="olive">Olive</option>
+                        </select>
+                    </div>
+                    <div class="certificate-wrapper" id="excellence_wrapper">
+                        <div class="certificate" id="excellence_certificate"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sports Certificate Page -->
+        <div id="page-sports" class="page">
+            <div class="form-container">
+                <div class="form-panel">
+                    <h2>🏅 Sports Certificate Details</h2>
+                    <form id="sportsForm">
+                        <div class="form-group">
+                            <label>Participant Name *</label>
+                            <input type="text" id="sports_name" required placeholder="Student's full name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Father's Name</label>
+                                <input type="text" id="sports_fatherName" placeholder="Father's name">
+                            </div>
+                            <div class="form-group">
+                                <label>Class/Grade *</label>
+                                <input type="text" id="sports_class" required placeholder="e.g., Grade 10">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Sport Name *</label>
+                                <input type="text" id="sports_sportName" required placeholder="e.g., Cricket">
+                            </div>
+                            <div class="form-group">
+                                <label>Event Name *</label>
+                                <input type="text" id="sports_eventName" required placeholder="e.g., Annual Sports Day">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Position / Achievement *</label>
+                                <select id="sports_position" required>
+                                    <option value="">Select Position</option>
+                                    <option value="1st Position (Gold)">1st Position (Gold)</option>
+                                    <option value="2nd Position (Silver)">2nd Position (Silver)</option>
+                                    <option value="3rd Position (Bronze)">3rd Position (Bronze)</option>
+                                    <option value="Participation">Participation</option>
+                                    <option value="Best Player">Best Player</option>
+                                    <option value="Most Valuable Player">Most Valuable Player</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Event Date</label>
+                                <input type="date" id="sports_eventDate">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Additional Details</label>
+                            <textarea id="sports_details" rows="2" placeholder="e.g., Scored winning goal"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Issue Date *</label>
+                                <input type="date" id="sports_issueDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Issuing Authority</label>
+                                <input type="text" id="sports_authority" placeholder="Principal's name">
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary" onclick="generateCertificate('sports')">🔄 Generate</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm('sports')">↺ Reset</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="preview-panel">
+                    <h2>Preview <button class="btn btn-success" onclick="printCertificate('sports')">🖨️ Print</button></h2>
+                    <div class="preview-options">
+                        <select id="sports_size" onchange="updateCertSize('sports')">
+                            <option value="a4">A4 Size</option>
+                            <option value="mini">Mini Certificate</option>
+                        </select>
+                        <select id="sports_theme" onchange="updateCertTheme('sports')">
+                            <option value="brown">Fade Brown</option>
+                            <option value="biscuit">Biscuit</option>
+                            <option value="light">Light</option>
+                            <option value="royal-blue">Royal Blue</option>
+                            <option value="emerald">Emerald</option>
+                            <option value="burgundy">Burgundy</option>
+                            <option value="navy-gold">Navy Gold</option>
+                            <option value="olive">Olive</option>
+                        </select>
+                    </div>
+                    <div class="certificate-wrapper" id="sports_wrapper">
+                        <div class="certificate" id="sports_certificate"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Certificate Page -->
+        <div id="page-performance" class="page">
+            <div class="form-container">
+                <div class="form-panel">
+                    <h2>⭐ Best Performance Certificate</h2>
+                    <form id="performanceForm">
+                        <div class="form-group">
+                            <label>Student Name *</label>
+                            <input type="text" id="performance_name" required placeholder="Student's full name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Father's Name</label>
+                                <input type="text" id="performance_fatherName" placeholder="Father's name">
+                            </div>
+                            <div class="form-group">
+                                <label>Roll Number</label>
+                                <input type="text" id="performance_rollNo" placeholder="Roll number">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Class/Grade *</label>
+                                <input type="text" id="performance_class" required placeholder="e.g., Grade 10">
+                            </div>
+                            <div class="form-group">
+                                <label>Academic Session *</label>
+                                <input type="text" id="performance_session" required placeholder="e.g., 2023-2024">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Performance Category *</label>
+                            <select id="performance_category" required>
+                                <option value="">Select Category</option>
+                                <option value="Best Overall Performance">Best Overall Performance</option>
+                                <option value="Most Improved Student">Most Improved Student</option>
+                                <option value="Best Academic Performance">Best Academic Performance</option>
+                                <option value="Best in Extra-Curricular">Best in Extra-Curricular</option>
+                                <option value="Best Attendance">Best Attendance</option>
+                                <option value="Best Discipline">Best Discipline</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Achievement Highlights</label>
+                            <input type="text" id="performance_highlights" placeholder="e.g., Topped the class">
+                        </div>
+                        <div class="form-group">
+                            <label>Appreciation Message</label>
+                            <textarea id="performance_message" rows="3">has shown exceptional dedication, hard work, and commitment throughout the academic year, setting an example for fellow students.</textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Issue Date *</label>
+                                <input type="date" id="performance_issueDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Issuing Authority</label>
+                                <input type="text" id="performance_authority" placeholder="Principal's name">
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary" onclick="generateCertificate('performance')">🔄 Generate</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm('performance')">↺ Reset</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="preview-panel">
+                    <h2>Preview <button class="btn btn-success" onclick="printCertificate('performance')">🖨️ Print</button></h2>
+                    <div class="preview-options">
+                        <select id="performance_size" onchange="updateCertSize('performance')">
+                            <option value="a4">A4 Size</option>
+                            <option value="mini">Mini Certificate</option>
+                        </select>
+                        <select id="performance_theme" onchange="updateCertTheme('performance')">
+                            <option value="brown">Fade Brown</option>
+                            <option value="biscuit">Biscuit</option>
+                            <option value="light">Light</option>
+                            <option value="royal-blue">Royal Blue</option>
+                            <option value="emerald">Emerald</option>
+                            <option value="burgundy">Burgundy</option>
+                            <option value="navy-gold">Navy Gold</option>
+                            <option value="olive">Olive</option>
+                        </select>
+                    </div>
+                    <div class="certificate-wrapper" id="performance_wrapper">
+                        <div class="certificate" id="performance_certificate"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teacher Certificate Page -->
+        <div id="page-teacher" class="page">
+            <div class="form-container">
+                <div class="form-panel">
+                    <h2>👨‍🏫 Best Teacher Certificate</h2>
+                    <form id="teacherForm">
+                        <div class="form-group">
+                            <label>Teacher Name *</label>
+                            <input type="text" id="teacher_name" required placeholder="Teacher's full name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Employee ID</label>
+                                <input type="text" id="teacher_empId" placeholder="Employee ID">
+                            </div>
+                            <div class="form-group">
+                                <label>Department *</label>
+                                <input type="text" id="teacher_department" required placeholder="e.g., Mathematics">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Designation</label>
+                                <input type="text" id="teacher_designation" placeholder="e.g., Senior Teacher">
+                            </div>
+                            <div class="form-group">
+                                <label>Years of Service</label>
+                                <input type="text" id="teacher_yearsService" placeholder="e.g., 10 Years">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Award Category *</label>
+                            <select id="teacher_category" required>
+                                <option value="">Select Category</option>
+                                <option value="Best Teacher of the Year">Best Teacher of the Year</option>
+                                <option value="Excellence in Teaching">Excellence in Teaching</option>
+                                <option value="Outstanding Contribution">Outstanding Contribution</option>
+                                <option value="Best Mentor Award">Best Mentor Award</option>
+                                <option value="Innovation in Teaching">Innovation in Teaching</option>
+                                <option value="Long Service Award">Long Service Award</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Academic Session *</label>
+                            <input type="text" id="teacher_session" required placeholder="e.g., 2023-2024">
+                        </div>
+                        <div class="form-group">
+                            <label>Appreciation Message</label>
+                            <textarea id="teacher_message" rows="3">has demonstrated exceptional teaching skills, dedication to students, and commitment to academic excellence, making a significant impact on the school community.</textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Issue Date *</label>
+                                <input type="date" id="teacher_issueDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Issuing Authority</label>
+                                <input type="text" id="teacher_authority" placeholder="Director's name">
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary" onclick="generateCertificate('teacher')">🔄 Generate</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm('teacher')">↺ Reset</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="preview-panel">
+                    <h2>Preview <button class="btn btn-success" onclick="printCertificate('teacher')">🖨️ Print</button></h2>
+                    <div class="preview-options">
+                        <select id="teacher_size" onchange="updateCertSize('teacher')">
+                            <option value="a4">A4 Size</option>
+                            <option value="mini">Mini Certificate</option>
+                        </select>
+                        <select id="teacher_theme" onchange="updateCertTheme('teacher')">
+                            <option value="brown">Fade Brown</option>
+                            <option value="biscuit">Biscuit</option>
+                            <option value="light">Light</option>
+                            <option value="royal-blue">Royal Blue</option>
+                            <option value="emerald">Emerald</option>
+                            <option value="burgundy">Burgundy</option>
+                            <option value="navy-gold">Navy Gold</option>
+                            <option value="olive">Olive</option>
+                        </select>
+                    </div>
+                    <div class="certificate-wrapper" id="teacher_wrapper">
+                        <div class="certificate" id="teacher_certificate"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appreciation Certificate Page -->
+        <div id="page-appreciation" class="page">
+            <div class="form-container">
+                <div class="form-panel">
+                    <h2>🎖 Appreciation Certificate</h2>
+                    <form id="appreciationForm">
+                        <div class="form-group">
+                            <label>Recipient Type *</label>
+                            <select id="appreciation_type" required onchange="toggleAppreciationFields()">
+                                <option value="">Select Type</option>
+                                <option value="student">Student</option>
+                                <option value="teacher">Teacher</option>
+                                <option value="staff">Staff Member</option>
+                                <option value="parent">Parent/Guardian</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Recipient Name *</label>
+                            <input type="text" id="appreciation_name" required placeholder="Recipient's full name">
+                        </div>
+                        <div class="form-row" id="appreciation_studentFields">
+                            <div class="form-group">
+                                <label>Class/Grade</label>
+                                <input type="text" id="appreciation_class" placeholder="e.g., Grade 10">
+                            </div>
+                            <div class="form-group">
+                                <label>Roll Number</label>
+                                <input type="text" id="appreciation_rollNo" placeholder="Roll number">
+                            </div>
+                        </div>
+                        <div class="form-row hidden" id="appreciation_teacherFields">
+                            <div class="form-group">
+                                <label>Department</label>
+                                <input type="text" id="appreciation_department" placeholder="Department">
+                            </div>
+                            <div class="form-group">
+                                <label>Employee ID</label>
+                                <input type="text" id="appreciation_empId" placeholder="Employee ID">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Appreciation For *</label>
+                            <input type="text" id="appreciation_for" required placeholder="e.g., Outstanding contribution to Annual Day">
+                        </div>
+                        <div class="form-group">
+                            <label>Appreciation Message *</label>
+                            <textarea id="appreciation_message" rows="4" required>We express our sincere gratitude and appreciation for the remarkable contribution and dedication shown. Your efforts have made a significant positive impact on our school community.</textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Issue Date *</label>
+                                <input type="date" id="appreciation_issueDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Issuing Authority</label>
+                                <input type="text" id="appreciation_authority" placeholder="Principal's name">
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary" onclick="generateCertificate('appreciation')">🔄 Generate</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm('appreciation')">↺ Reset</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="preview-panel">
+                    <h2>Preview <button class="btn btn-success" onclick="printCertificate('appreciation')">🖨️ Print</button></h2>
+                    <div class="preview-options">
+                        <select id="appreciation_size" onchange="updateCertSize('appreciation')">
+                            <option value="a4">A4 Size</option>
+                            <option value="mini">Mini Certificate</option>
+                        </select>
+                        <select id="appreciation_theme" onchange="updateCertTheme('appreciation')">
+                            <option value="brown">Fade Brown</option>
+                            <option value="biscuit">Biscuit</option>
+                            <option value="light">Light</option>
+                            <option value="royal-blue">Royal Blue</option>
+                            <option value="emerald">Emerald</option>
+                            <option value="burgundy">Burgundy</option>
+                            <option value="navy-gold">Navy Gold</option>
+                            <option value="olive">Olive</option>
+                        </select>
+                    </div>
+                    <div class="certificate-wrapper" id="appreciation_wrapper">
+                        <div class="certificate" id="appreciation_certificate"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="page-settings" class="page">
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-color); margin-bottom: 1.5rem;">⚙️ System Settings</h2>
+            
+            <div id="settingsAlert" class="alert alert-success hidden">✅ Settings saved successfully!</div>
+            
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3>🏫 School Information</h3>
+                    <div class="form-group">
+                        <label>School Name *</label>
+                        <input type="text" id="settings_schoolName" placeholder="Enter school name">
+                    </div>
+                    <div class="form-group">
+                        <label>School Address *</label>
+                        <textarea id="settings_schoolAddress" rows="2" placeholder="Enter school address"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>School Contact</label>
+                        <input type="text" id="settings_schoolContact" placeholder="Phone / Email">
+                    </div>
+                    
+                    <div class="customization-group">
+                        <h4>📍 School Name Position</h4>
+                        <div class="slider-group">
+                            <label>Vertical Position <span id="namePositionValue">0</span>mm</label>
+                            <input type="range" id="settings_namePosition" min="-20" max="20" value="0" onchange="updatePositionValue('name')">
+                        </div>
+                        <div class="slider-group">
+                            <label>Font Size <span id="nameSizeValue">22</span>px</label>
+                            <input type="range" id="settings_nameSize" min="16" max="32" value="22" onchange="updatePositionValue('name')">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>🖼️ School Logo</h3>
+                    <p style="font-size: 0.85rem; color: #666; margin-bottom: 1rem;">Upload logo (appears as watermark at 8% opacity)</p>
+                    <div class="logo-upload">
+                        <div class="logo-preview" id="logoPreview">
+                            <div class="logo-preview-placeholder" id="logoPlaceholder">No Logo</div>
+                            <img id="logoPreviewImg" src="" alt="Logo" style="display: none;">
+                        </div>
+                        <div>
+                            <input type="file" id="logoUpload" accept="image/*" style="display: none;" onchange="handleLogoUpload(event)">
+                            <button class="btn btn-primary" onclick="document.getElementById('logoUpload').click()">📤 Upload</button>
+                            <button class="btn btn-secondary" onclick="removeLogo()" style="margin-top: 0.5rem;">🗑️ Remove</button>
+                        </div>
+                    </div>
+                    
+                    <div class="customization-group" style="margin-top: 1rem;">
+                        <h4>🎨 Logo Watermark Settings</h4>
+                        <div class="slider-group">
+                            <label>Opacity <span id="logoOpacityValue">8</span>%</label>
+                            <input type="range" id="settings_logoOpacity" min="3" max="25" value="8" onchange="updatePositionValue('logo')">
+                        </div>
+                        <div class="slider-group">
+                            <label>Size <span id="logoSizeValue">120</span>mm</label>
+                            <input type="range" id="settings_logoSize" min="60" max="180" value="120" onchange="updatePositionValue('logo')">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>🎨 Default Theme</h3>
+                    <p style="font-size: 0.85rem; color: #666; margin-bottom: 0.5rem;">Select default color theme</p>
+                    <div class="theme-options">
+                        <div class="theme-option brown active" onclick="selectTheme('brown')" data-theme="brown"><span>Fade Brown</span></div>
+                        <div class="theme-option biscuit" onclick="selectTheme('biscuit')" data-theme="biscuit"><span>Biscuit</span></div>
+                        <div class="theme-option light" onclick="selectTheme('light')" data-theme="light"><span>Light</span></div>
+                        <div class="theme-option royal-blue" onclick="selectTheme('royal-blue')" data-theme="royal-blue"><span>Royal Blue</span></div>
+                        <div class="theme-option emerald" onclick="selectTheme('emerald')" data-theme="emerald"><span>Emerald</span></div>
+                        <div class="theme-option burgundy" onclick="selectTheme('burgundy')" data-theme="burgundy"><span>Burgundy</span></div>
+                        <div class="theme-option navy-gold" onclick="selectTheme('navy-gold')" data-theme="navy-gold"><span>Navy Gold</span></div>
+                        <div class="theme-option olive" onclick="selectTheme('olive')" data-theme="olive"><span>Olive</span></div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>📝 Default Signatures</h3>
+                    <div class="form-group">
+                        <label>Principal Name</label>
+                        <input type="text" id="settings_principal" placeholder="Principal's name">
+                    </div>
+                    <div class="form-group">
+                        <label>Vice Principal Name</label>
+                        <input type="text" id="settings_vicePrincipal" placeholder="Vice Principal's name">
+                    </div>
+                    <div class="form-group">
+                        <label>Default Issue Place</label>
+                        <input type="text" id="settings_issuePlace" placeholder="City name">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="btn-group" style="margin-top: 2rem; justify-content: center;">
+                <button class="btn btn-success" onclick="saveSettings()" style="padding: 1rem 2.5rem; font-size: 1.1rem;">💾 Save All Settings</button>
+                <button class="btn btn-secondary" onclick="resetSettings()">↺ Reset to Default</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Settings
+        let appSettings = {
+            schoolName: 'Springfield International School',
+            schoolAddress: '123 Education Lane, Knowledge City, State - 123456',
+            schoolContact: '',
+            schoolLogo: '',
+            defaultTheme: 'brown',
+            principal: '',
+            vicePrincipal: '',
+            issuePlace: '',
+            namePosition: 0,
+            nameSize: 22,
+            logoOpacity: 8,
+            logoSize: 120
+        };
+
+        const themeColors = {
+            'brown': { bg: '#FDF5E6', border: '#8B4513', accent: '#D4AF37', text: '#2C1810' },
+            'biscuit': { bg: '#FBF4E9', border: '#9B7653', accent: '#C4A35A', text: '#3D2914' },
+            'light': { bg: '#FAFEFF', border: '#6B8E9F', accent: '#8BA9B8', text: '#1A3A4A' },
+            'royal-blue': { bg: '#F0F4F8', border: '#1E3A5F', accent: '#C9A227', text: '#0C1D30' },
+            'emerald': { bg: '#F0FDF4', border: '#065F46', accent: '#D4AF37', text: '#022C22' },
+            'burgundy': { bg: '#FDF8F8', border: '#722F37', accent: '#D4A574', text: '#3B1519' },
+            'navy-gold': { bg: '#F5F6FA', border: '#0C1445', accent: '#FFD700', text: '#060A23' },
+            'olive': { bg: '#FAFCE8', border: '#5D5E0F', accent: '#B8860B', text: '#2E2F08' }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettings();
+            initNavigation();
+            setDefaultDates();
+            initAllCertificates();
+        });
+
+        function loadSettings() {
+            const saved = localStorage.getItem('schoolCertSettings');
+            if (saved) {
+                appSettings = { ...appSettings, ...JSON.parse(saved) };
+            }
+            applySettingsToUI();
+            applyTheme(appSettings.defaultTheme);
+        }
+
+        function applySettingsToUI() {
+            document.getElementById('settings_schoolName').value = appSettings.schoolName || '';
+            document.getElementById('settings_schoolAddress').value = appSettings.schoolAddress || '';
+            document.getElementById('settings_schoolContact').value = appSettings.schoolContact || '';
+            document.getElementById('settings_principal').value = appSettings.principal || '';
+            document.getElementById('settings_vicePrincipal').value = appSettings.vicePrincipal || '';
+            document.getElementById('settings_issuePlace').value = appSettings.issuePlace || '';
+            document.getElementById('settings_namePosition').value = appSettings.namePosition || 0;
+            document.getElementById('settings_nameSize').value = appSettings.nameSize || 22;
+            document.getElementById('settings_logoOpacity').value = appSettings.logoOpacity || 8;
+            document.getElementById('settings_logoSize').value = appSettings.logoSize || 120;
+            
+            updatePositionValue('name');
+            updatePositionValue('logo');
+            
+            if (appSettings.schoolLogo) {
+                document.getElementById('logoPreviewImg').src = appSettings.schoolLogo;
+                document.getElementById('logoPreviewImg').style.display = 'block';
+                document.getElementById('logoPlaceholder').style.display = 'none';
+            }
+            
+            document.querySelectorAll('.theme-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.theme === appSettings.defaultTheme);
+            });
+        }
+
+        function updatePositionValue(type) {
+            if (type === 'name') {
+                document.getElementById('namePositionValue').textContent = document.getElementById('settings_namePosition').value;
+                document.getElementById('nameSizeValue').textContent = document.getElementById('settings_nameSize').value;
+            } else {
+                document.getElementById('logoOpacityValue').textContent = document.getElementById('settings_logoOpacity').value;
+                document.getElementById('logoSizeValue').textContent = document.getElementById('settings_logoSize').value;
+            }
+        }
+
+        function saveSettings() {
+            appSettings.schoolName = document.getElementById('settings_schoolName').value || 'School Name';
+            appSettings.schoolAddress = document.getElementById('settings_schoolAddress').value || 'School Address';
+            appSettings.schoolContact = document.getElementById('settings_schoolContact').value;
+            appSettings.principal = document.getElementById('settings_principal').value;
+            appSettings.vicePrincipal = document.getElementById('settings_vicePrincipal').value;
+            appSettings.issuePlace = document.getElementById('settings_issuePlace').value;
+            appSettings.namePosition = parseInt(document.getElementById('settings_namePosition').value);
+            appSettings.nameSize = parseInt(document.getElementById('settings_nameSize').value);
+            appSettings.logoOpacity = parseInt(document.getElementById('settings_logoOpacity').value);
+            appSettings.logoSize = parseInt(document.getElementById('settings_logoSize').value);
+            
+            localStorage.setItem('schoolCertSettings', JSON.stringify(appSettings));
+            initAllCertificates();
+            
+            const alert = document.getElementById('settingsAlert');
+            alert.classList.remove('hidden');
+            setTimeout(() => alert.classList.add('hidden'), 3000);
+        }
+
+        function resetSettings() {
+            if (confirm('Reset all settings to default?')) {
+                localStorage.removeItem('schoolCertSettings');
+                location.reload();
+            }
+        }
+
+        function initNavigation() {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    navigateTo(this.dataset.page);
+                });
+            });
+        }
+
+        function navigateTo(page) {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.page === page);
+            });
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('active');
+        }
+
+        function selectTheme(theme) {
+            document.querySelectorAll('.theme-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.theme === theme);
+            });
+            appSettings.defaultTheme = theme;
+            applyTheme(theme);
+        }
+
+        function applyTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    appSettings.schoolLogo = e.target.result;
+                    document.getElementById('logoPreviewImg').src = e.target.result;
+                    document.getElementById('logoPreviewImg').style.display = 'block';
+                    document.getElementById('logoPlaceholder').style.display = 'none';
+                    initAllCertificates();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeLogo() {
+            appSettings.schoolLogo = '';
+            document.getElementById('logoPreviewImg').src = '';
+            document.getElementById('logoPreviewImg').style.display = 'none';
+            document.getElementById('logoPlaceholder').style.display = 'block';
+            document.getElementById('logoUpload').value = '';
+            initAllCertificates();
+        }
+
+        function setDefaultDates() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(field => {
+                if (!field.value) field.value = today;
+            });
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function getCertificateTemplate(type, title, watermark, content, theme) {
+            const colors = themeColors[theme] || themeColors['brown'];
+            const logoWatermark = appSettings.schoolLogo ? 
+                `<div class="cert-logo-watermark" style="background-image: url('${appSettings.schoolLogo}'); opacity: ${appSettings.logoOpacity / 100}; width: ${appSettings.logoSize}mm; height: ${appSettings.logoSize}mm;"></div>` : '';
+            const logoImg = appSettings.schoolLogo ? 
+                `<img class="cert-logo" src="${appSettings.schoolLogo}" alt="Logo">` : '';
+            
+            return `
+                <div class="cert-pattern"></div>
+                <div class="cert-border"></div>
+                <div class="corner-decor top-left"></div>
+                <div class="corner-decor top-right"></div>
+                <div class="corner-decor bottom-left"></div>
+                <div class="corner-decor bottom-right"></div>
+                <div class="side-decor left"></div>
+                <div class="side-decor right"></div>
+                <div class="cert-watermark">${watermark}</div>
+                ${logoWatermark}
+                
+                <div class="cert-header">
+                    ${logoImg}
+                    <div class="cert-school-name" style="margin-top: ${appSettings.namePosition}mm; font-size: ${appSettings.nameSize}px;">${appSettings.schoolName}</div>
+                    <div class="cert-school-address">${appSettings.schoolAddress}</div>
+                </div>
+                
+                <div class="cert-title">
+                    <h1>${title}</h1>
+                    <div class="cert-title-line"></div>
+                </div>
+                
+                ${content}
+                
+                <div class="cert-seal">SCHOOL<br>SEAL</div>
+            `;
+        }
+
+        function initAllCertificates() {
+            const types = ['birth', 'struckoff', 'excellence', 'sports', 'performance', 'teacher', 'appreciation'];
+            types.forEach(type => {
+                const cert = document.getElementById(type + '_certificate');
+                if (cert) {
+                    const theme = document.getElementById(type + '_theme')?.value || appSettings.defaultTheme;
+                    renderCertificate(type, theme);
+                }
+            });
+        }
+
+        function renderCertificate(type, theme) {
+            const cert = document.getElementById(type + '_certificate');
+            const colors = themeColors[theme] || themeColors['brown'];
+            
+            cert.style.background = colors.bg;
+            cert.style.setProperty('--cert-bg', colors.bg);
+            cert.style.setProperty('--cert-border', colors.border);
+            cert.style.setProperty('--cert-accent', colors.accent);
+            cert.style.setProperty('--cert-text', colors.text);
+            
+            // Set default content based on type
+            let title = '', watermark = '', content = '';
+            
+            switch(type) {
+                case 'birth':
+                    title = 'Birth Certificate';
+                    watermark = 'OFFICIAL';
+                    content = `
+                        <div class="cert-body">
+                            <p>This is to certify that</p>
+                            <div class="cert-recipient" id="birth_certName">Student Name</div>
+                            <div class="cert-details">
+                                <div class="cert-details-row"><span class="cert-details-label">Father's Name:</span><span class="cert-details-value" id="birth_certFather">-</span></div>
+                                <div class="cert-details-row"><span class="cert-details-label">Mother's Name:</span><span class="cert-details-value" id="birth_certMother">-</span></div>
+                                <div class="cert-details-row"><span class="cert-details-label">Date of Birth:</span><span class="cert-details-value" id="birth_certDOB">-</span></div>
+                                <div class="cert-details-row"><span class="cert-details-label">Place of Birth:</span><span class="cert-details-value" id="birth_certPOB">-</span></div>
+                                <div class="cert-details-row"><span class="cert-details-label">Registration No:</span><span class="cert-details-value" id="birth_certReg">-</span></div>
+                                <div class="cert-details-row"><span class="cert-details-label">Class/Grade:</span><span class="cert-details-value" id="birth_certClass">-</span></div>
+                            </div>
+                            <p class="cert-message">is a bonafide student of this institution and the above information is as per our school records.</p>
+                        </div>
+                        <div class="cert-date-place"><span id="birth_certPlace">Place</span> | <span id="birth_certDate">Date</span></div>
+                        <div class="cert-footer">
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Class Teacher</div></div>
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Principal</div><div class="cert-signature-name" id="birth_certAuthority"></div></div>
+                        </div>`;
+                    break;
+                    
+                case 'struckoff':
+                    title = 'Struck-Off Certificate';
+                    watermark = 'OFFICIAL';
+                    content = `
+                        <div class="cert-body">
+                            <p>This is to certify that</p>
+                            <div class="cert-recipient" id="struckoff_certName">Student Name</div>
+                            <div class="cert-details">
+                                <div class="cert-details-row"><span class="cert-details-label">Father's Name:</span><span class="cert-details-value" id="struckoff_certFather">-</span></div>
+                                <div class="cert-details-row"><span class="cert-details-label">Roll Number:</span><span class="cert-details-value" id="struckoff_certRoll">-</span></div>
+                                <div class="cert-details-row"><span class="cert-details-label">Class/Section:</span><span class="cert-details-value" id="struckoff_certClass">-</span></div>
+                                <div class="cert-details-row"><span class="cert-details-label">Admission Date:</span><span class="cert-details-value" id="struckoff_certAdmission">-</span></div>
+                                <div class="cert-details-row"><span class="cert-details-label">Struck-Off Date:</span><span class="cert-details-value" id="struckoff_certStruckDate">-</span></div>
+                                <div class="cert-details-row"><span class="cert-details-label">Reason:</span><span class="cert-details-value" id="struckoff_certReason">-</span></div>
+                            </div>
+                            <p class="cert-message" id="struckoff_certRemarks">The student's name has been struck off from the school records.</p>
+                        </div>
+                        <div class="cert-date-place">Date: <span id="struckoff_certDate">Date</span></div>
+                        <div class="cert-footer">
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Office Superintendent</div></div>
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Principal</div><div class="cert-signature-name" id="struckoff_certAuthority"></div></div>
+                        </div>`;
+                    break;
+                    
+                case 'excellence':
+                    title = 'Certificate of Excellence';
+                    watermark = 'EXCELLENCE';
+                    content = `
+                        <div class="cert-body">
+                            <p>This certificate is proudly presented to</p>
+                            <div class="cert-recipient" id="excellence_certName">Student Name</div>
+                            <div class="cert-details" style="text-align: center;">
+                                <p><strong>Class:</strong> <span id="excellence_certClass">-</span> | <strong>Roll No:</strong> <span id="excellence_certRoll">-</span> | <strong>Session:</strong> <span id="excellence_certSession">-</span></p>
+                            </div>
+                            <p style="margin: 4mm 0; font-size: 13px;">In recognition of</p>
+                            <p style="font-size: 18px; color: var(--cert-border); font-weight: 600;" id="excellence_certCategory">Academic Excellence</p>
+                            <p style="font-size: 13px; margin-top: 2mm;" id="excellence_certAchievement"></p>
+                            <p class="cert-message" id="excellence_certMessage">has demonstrated exceptional performance.</p>
+                        </div>
+                        <div class="cert-date-place">Date: <span id="excellence_certDate">Date</span></div>
+                        <div class="cert-footer">
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Class Teacher</div></div>
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Principal</div><div class="cert-signature-name" id="excellence_certAuthority"></div></div>
+                        </div>`;
+                    break;
+                    
+                case 'sports':
+                    title = 'Sports Certificate';
+                    watermark = 'SPORTS';
+                    content = `
+                        <div class="cert-body">
+                            <p>This certificate is awarded to</p>
+                            <div class="cert-recipient" id="sports_certName">Participant Name</div>
+                            <p style="margin: 3mm 0;">Class: <strong id="sports_certClass">-</strong></p>
+                            <p style="font-size: 13px;">For outstanding performance in</p>
+                            <p style="font-size: 20px; color: var(--cert-border); font-weight: 700; margin: 2mm 0;" id="sports_certSport">Sport Name</p>
+                            <p style="font-size: 14px; margin: 4mm 0;">Event: <strong id="sports_certEvent">-</strong></p>
+                            <p style="font-size: 18px; color: var(--cert-accent); font-weight: 700; margin: 4mm 0;" id="sports_certPosition">Position</p>
+                            <p class="cert-message" id="sports_certDetails">Congratulations on this remarkable achievement!</p>
+                        </div>
+                        <div class="cert-date-place">Date: <span id="sports_certDate">Date</span></div>
+                        <div class="cert-footer">
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Sports Teacher</div></div>
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Principal</div><div class="cert-signature-name" id="sports_certAuthority"></div></div>
+                        </div>`;
+                    break;
+                    
+                case 'performance':
+                    title = 'Best Performance Award';
+                    watermark = 'BEST';
+                    content = `
+                        <div class="cert-body">
+                            <p>This award is proudly presented to</p>
+                            <div class="cert-recipient" id="performance_certName">Student Name</div>
+                            <div class="cert-details" style="text-align: center;">
+                                <p><strong>Class:</strong> <span id="performance_certClass">-</span> | <strong>Roll No:</strong> <span id="performance_certRoll">-</span> | <strong>Session:</strong> <span id="performance_certSession">-</span></p>
+                            </div>
+                            <p style="margin: 4mm 0; font-size: 13px;">In recognition of</p>
+                            <p style="font-size: 18px; color: var(--cert-border); font-weight: 700;" id="performance_certCategory">Best Performance</p>
+                            <p style="font-size: 13px; margin-top: 2mm; color: var(--cert-accent);" id="performance_certHighlights"></p>
+                            <p class="cert-message" id="performance_certMessage">has shown exceptional dedication and commitment.</p>
+                        </div>
+                        <div class="cert-date-place">Date: <span id="performance_certDate">Date</span></div>
+                        <div class="cert-footer">
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Class Teacher</div></div>
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Principal</div><div class="cert-signature-name" id="performance_certAuthority"></div></div>
+                        </div>`;
+                    break;
+                    
+                case 'teacher':
+                    title = 'Best Teacher Award';
+                    watermark = 'TEACHER';
+                    content = `
+                        <div class="cert-body">
+                            <p>This award is proudly presented to</p>
+                            <div class="cert-recipient" id="teacher_certName">Teacher Name</div>
+                            <div class="cert-details" style="text-align: center;">
+                                <p><strong>Department:</strong> <span id="teacher_certDept">-</span> | <strong>Employee ID:</strong> <span id="teacher_certEmpId">-</span></p>
+                                <p><strong>Designation:</strong> <span id="teacher_certDesig">-</span> | <strong>Session:</strong> <span id="teacher_certSession">-</span></p>
+                            </div>
+                            <p style="margin: 4mm 0; font-size: 13px;">In recognition of</p>
+                            <p style="font-size: 18px; color: var(--cert-border); font-weight: 700;" id="teacher_certCategory">Best Teacher of the Year</p>
+                            <p class="cert-message" id="teacher_certMessage">has demonstrated exceptional teaching skills.</p>
+                        </div>
+                        <div class="cert-date-place">Date: <span id="teacher_certDate">Date</span></div>
+                        <div class="cert-footer">
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Head of Department</div></div>
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Principal/Director</div><div class="cert-signature-name" id="teacher_certAuthority"></div></div>
+                        </div>`;
+                    break;
+                    
+                case 'appreciation':
+                    title = 'Certificate of Appreciation';
+                    watermark = 'THANKS';
+                    content = `
+                        <div class="cert-body">
+                            <p>This certificate is warmly presented to</p>
+                            <div class="cert-recipient" id="appreciation_certName">Recipient Name</div>
+                            <p style="margin: 2mm 0; font-size: 12px; color: #666;" id="appreciation_certDetails"></p>
+                            <p style="margin: 4mm 0; font-size: 13px;">In appreciation for</p>
+                            <p style="font-size: 16px; color: var(--cert-border); font-weight: 600;" id="appreciation_certFor">Outstanding Contribution</p>
+                            <p class="cert-message" id="appreciation_certMessage">We express our sincere gratitude.</p>
+                        </div>
+                        <div class="cert-date-place">Date: <span id="appreciation_certDate">Date</span></div>
+                        <div class="cert-footer">
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Coordinator</div></div>
+                            <div class="cert-signature"><div class="cert-signature-line"></div><div class="cert-signature-title">Principal</div><div class="cert-signature-name" id="appreciation_certAuthority"></div></div>
+                        </div>`;
+                    break;
+            }
+            
+            cert.innerHTML = getCertificateTemplate(type, title, watermark, content, theme);
+        }
+
+        function updateCertSize(type) {
+            const size = document.getElementById(type + '_size').value;
+            const cert = document.getElementById(type + '_certificate');
+            cert.classList.toggle('mini', size === 'mini');
+        }
+
+        function updateCertTheme(type) {
+            const theme = document.getElementById(type + '_theme').value;
+            renderCertificate(type, theme);
+            generateCertificate(type);
+        }
+
+        function toggleCustomReason() {
+            const reason = document.getElementById('struckoff_reason').value;
+            const customGroup = document.getElementById('customReasonGroup');
+            customGroup.classList.toggle('hidden', reason !== 'Other');
+        }
+
+        function toggleAppreciationFields() {
+            const type = document.getElementById('appreciation_type').value;
+            document.getElementById('appreciation_studentFields').classList.toggle('hidden', type !== 'student');
+            document.getElementById('appreciation_teacherFields').classList.toggle('hidden', !['teacher', 'staff'].includes(type));
+        }
+
+        function generateCertificate(type) {
+            const form = document.getElementById(type + 'Form');
+            if (form && !form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            const theme = document.getElementById(type + '_theme')?.value || appSettings.defaultTheme;
+            renderCertificate(type, theme);
+            
+            switch(type) {
+                case 'birth':
+                    document.getElementById('birth_certName').textContent = document.getElementById('birth_studentName').value || 'Student Name';
+                    document.getElementById('birth_certFather').textContent = document.getElementById('birth_fatherName').value || '-';
+                    document.getElementById('birth_certMother').textContent = document.getElementById('birth_motherName').value || '-';
+                    document.getElementById('birth_certDOB').textContent = formatDate(document.getElementById('birth_dob').value);
+                    document.getElementById('birth_certPOB').textContent = document.getElementById('birth_pob').value || '-';
+                    document.getElementById('birth_certReg').textContent = document.getElementById('birth_regNo').value || '-';
+                    document.getElementById('birth_certClass').textContent = document.getElementById('birth_class').value || '-';
+                    document.getElementById('birth_certDate').textContent = formatDate(document.getElementById('birth_issueDate').value);
+                    document.getElementById('birth_certPlace').textContent = document.getElementById('birth_issuePlace').value || appSettings.issuePlace || 'Place';
+                    document.getElementById('birth_certAuthority').textContent = document.getElementById('birth_authority').value || appSettings.principal || '';
+                    break;
+                    
+                case 'struckoff':
+                    let reason = document.getElementById('struckoff_reason').value;
+                    if (reason === 'Other') {
+                        reason = document.getElementById('struckoff_customReason').value || 'Other';
+                    }
+                    document.getElementById('struckoff_certName').textContent = document.getElementById('struckoff_studentName').value || 'Student Name';
+                    document.getElementById('struckoff_certFather').textContent = document.getElementById('struckoff_fatherName').value || '-';
+                    document.getElementById('struckoff_certRoll').textContent = document.getElementById('struckoff_rollNo').value || '-';
+                    const classSection = document.getElementById('struckoff_class').value + (document.getElementById('struckoff_section').value ? ' - ' + document.getElementById('struckoff_section').value : '');
+                    document.getElementById('struckoff_certClass').textContent = classSection || '-';
+                    document.getElementById('struckoff_certAdmission').textContent = formatDate(document.getElementById('struckoff_admissionDate').value);
+                    document.getElementById('struckoff_certStruckDate').textContent = formatDate(document.getElementById('struckoff_struckDate').value);
+                    document.getElementById('struckoff_certReason').textContent = reason || '-';
+                    document.getElementById('struckoff_certDate').textContent = formatDate(document.getElementById('struckoff_issueDate').value);
+                    document.getElementById('struckoff_certAuthority').textContent = document.getElementById('struckoff_authority').value || appSettings.principal || '';
+                    document.getElementById('struckoff_certRemarks').textContent = document.getElementById('struckoff_remarks').value || "The student's name has been struck off from the school records. All dues have been cleared.";
+                    break;
+                    
+                case 'excellence':
+                    document.getElementById('excellence_certName').textContent = document.getElementById('excellence_name').value || 'Student Name';
+                    document.getElementById('excellence_certClass').textContent = document.getElementById('excellence_class').value || '-';
+                    document.getElementById('excellence_certRoll').textContent = document.getElementById('excellence_rollNo').value || '-';
+                    document.getElementById('excellence_certSession').textContent = document.getElementById('excellence_session').value || '-';
+                    document.getElementById('excellence_certCategory').textContent = document.getElementById('excellence_category').value || '-';
+                    document.getElementById('excellence_certAchievement').textContent = document.getElementById('excellence_achievement').value || '';
+                    document.getElementById('excellence_certMessage').textContent = document.getElementById('excellence_message').value || '';
+                    document.getElementById('excellence_certDate').textContent = formatDate(document.getElementById('excellence_issueDate').value);
+                    document.getElementById('excellence_certAuthority').textContent = document.getElementById('excellence_authority').value || appSettings.principal || '';
+                    break;
+                    
+                case 'sports':
+                    document.getElementById('sports_certName').textContent = document.getElementById('sports_name').value || 'Participant Name';
+                    document.getElementById('sports_certClass').textContent = document.getElementById('sports_class').value || '-';
+                    document.getElementById('sports_certSport').textContent = document.getElementById('sports_sportName').value || '-';
+                    document.getElementById('sports_certEvent').textContent = document.getElementById('sports_eventName').value || '-';
+                    document.getElementById('sports_certPosition').textContent = document.getElementById('sports_position').value || '-';
+                    document.getElementById('sports_certDetails').textContent = document.getElementById('sports_details').value || 'Congratulations on this remarkable achievement!';
+                    document.getElementById('sports_certDate').textContent = formatDate(document.getElementById('sports_issueDate').value);
+                    document.getElementById('sports_certAuthority').textContent = document.getElementById('sports_authority').value || appSettings.principal || '';
+                    break;
+                    
+                case 'performance':
+                    document.getElementById('performance_certName').textContent = document.getElementById('performance_name').value || 'Student Name';
+                    document.getElementById('performance_certClass').textContent = document.getElementById('performance_class').value || '-';
+                    document.getElementById('performance_certRoll').textContent = document.getElementById('performance_rollNo').value || '-';
+                    document.getElementById('performance_certSession').textContent = document.getElementById('performance_session').value || '-';
+                    document.getElementById('performance_certCategory').textContent = document.getElementById('performance_category').value || '-';
+                    document.getElementById('performance_certHighlights').textContent = document.getElementById('performance_highlights').value || '';
+                    document.getElementById('performance_certMessage').textContent = document.getElementById('performance_message').value || '';
+                    document.getElementById('performance_certDate').textContent = formatDate(document.getElementById('performance_issueDate').value);
+                    document.getElementById('performance_certAuthority').textContent = document.getElementById('performance_authority').value || appSettings.principal || '';
+                    break;
+                    
+                case 'teacher':
+                    document.getElementById('teacher_certName').textContent = document.getElementById('teacher_name').value || 'Teacher Name';
+                    document.getElementById('teacher_certDept').textContent = document.getElementById('teacher_department').value || '-';
+                    document.getElementById('teacher_certEmpId').textContent = document.getElementById('teacher_empId').value || '-';
+                    document.getElementById('teacher_certDesig').textContent = document.getElementById('teacher_designation').value || '-';
+                    document.getElementById('teacher_certSession').textContent = document.getElementById('teacher_session').value || '-';
+                    document.getElementById('teacher_certCategory').textContent = document.getElementById('teacher_category').value || '-';
+                    document.getElementById('teacher_certMessage').textContent = document.getElementById('teacher_message').value || '';
+                    document.getElementById('teacher_certDate').textContent = formatDate(document.getElementById('teacher_issueDate').value);
+                    document.getElementById('teacher_certAuthority').textContent = document.getElementById('teacher_authority').value || appSettings.principal || '';
+                    break;
+                    
+                case 'appreciation':
+                    const recipientType = document.getElementById('appreciation_type').value;
+                    document.getElementById('appreciation_certName').textContent = document.getElementById('appreciation_name').value || 'Recipient Name';
+                    let details = '';
+                    if (recipientType === 'student') {
+                        const cls = document.getElementById('appreciation_class').value;
+                        const roll = document.getElementById('appreciation_rollNo').value;
+                        if (cls) details += 'Class: ' + cls;
+                        if (roll) details += (details ? ' | ' : '') + 'Roll No: ' + roll;
+                    } else if (['teacher', 'staff'].includes(recipientType)) {
+                        const dept = document.getElementById('appreciation_department').value;
+                        const empId = document.getElementById('appreciation_empId').value;
+                        if (dept) details += 'Department: ' + dept;
+                        if (empId) details += (details ? ' | ' : '') + 'ID: ' + empId;
+                    }
+                    document.getElementById('appreciation_certDetails').textContent = details;
+                    document.getElementById('appreciation_certFor').textContent = document.getElementById('appreciation_for').value || '-';
+                    document.getElementById('appreciation_certMessage').textContent = document.getElementById('appreciation_message').value || '';
+                    document.getElementById('appreciation_certDate').textContent = formatDate(document.getElementById('appreciation_issueDate').value);
+                    document.getElementById('appreciation_certAuthority').textContent = document.getElementById('appreciation_authority').value || appSettings.principal || '';
+                    break;
+            }
+        }
+
+        function resetForm(type) {
+            const form = document.getElementById(type + 'Form');
+            if (form) {
+                form.reset();
+                setDefaultDates();
+            }
+        }
+
+        function printCertificate(type) {
+            const wrapper = document.getElementById(type + '_wrapper');
+            const cert = document.getElementById(type + '_certificate');
+            const size = document.getElementById(type + '_size').value;
+            
+            const printWindow = window.open('', '_blank', 'width=900,height=700');
+            
+            const certClone = cert.cloneNode(true);
+            
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Print Certificate</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+                    <style>
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        
+                        body {
+                            font-family: 'Playfair Display', serif;
+                            background: white;
+                            display: flex;
+                            justify-content: center;
+                            align-items: flex-start;
+                            min-height: 100vh;
+                            padding: 0;
+                        }
+                        
+                        .certificate {
+                            width: ${size === 'mini' ? '180mm' : '210mm'};
+                            min-height: ${size === 'mini' ? '130mm' : '297mm'};
+                            padding: ${size === 'mini' ? '8mm' : '12mm'};
+                            position: relative;
+                            overflow: hidden;
+                            background: ${themeColors[document.getElementById(type + '_theme').value]?.bg || '#FDF5E6'};
+                            color: ${themeColors[document.getElementById(type + '_theme').value]?.text || '#2C1810'};
+                            --cert-bg: ${themeColors[document.getElementById(type + '_theme').value]?.bg || '#FDF5E6'};
+                            --cert-border: ${themeColors[document.getElementById(type + '_theme').value]?.border || '#8B4513'};
+                            --cert-accent: ${themeColors[document.getElementById(type + '_theme').value]?.accent || '#D4AF37'};
+                            --cert-text: ${themeColors[document.getElementById(type + '_theme').value]?.text || '#2C1810'};
+                        }
+                        
+                        .cert-border {
+                            position: absolute;
+                            top: 6mm; left: 6mm; right: 6mm; bottom: 6mm;
+                            border: 3px solid var(--cert-border);
+                            pointer-events: none;
+                        }
+                        
+                        .cert-border::before {
+                            content: '';
+                            position: absolute;
+                            top: 2mm; left: 2mm; right: 2mm; bottom: 2mm;
+                            border: 1px solid var(--cert-accent);
+                        }
+                        
+                        .cert-border::after {
+                            content: '';
+                            position: absolute;
+                            top: 4mm; left: 4mm; right: 4mm; bottom: 4mm;
+                            border: 2px double var(--cert-border);
+                        }
+                        
+                        .corner-decor {
+                            position: absolute;
+                            width: 25mm; height: 25mm;
+                            opacity: 0.7;
+                        }
+                        
+                        .corner-decor.top-left { top: 8mm; left: 8mm; border-top: 4px solid var(--cert-accent); border-left: 4px solid var(--cert-accent); }
+                        .corner-decor.top-right { top: 8mm; right: 8mm; border-top: 4px solid var(--cert-accent); border-right: 4px solid var(--cert-accent); }
+                        .corner-decor.bottom-left { bottom: 8mm; left: 8mm; border-bottom: 4px solid var(--cert-accent); border-left: 4px solid var(--cert-accent); }
+                        .corner-decor.bottom-right { bottom: 8mm; right: 8mm; border-bottom: 4px solid var(--cert-accent); border-right: 4px solid var(--cert-accent); }
+                        
+                        .side-decor {
+                            position: absolute;
+                            width: 4mm;
+                            background: linear-gradient(to bottom, transparent, var(--cert-accent), transparent);
+                            opacity: 0.4;
+                        }
+                        
+                        .side-decor.left { left: 3mm; top: 40mm; bottom: 40mm; }
+                        .side-decor.right { right: 3mm; top: 40mm; bottom: 40mm; }
+                        
+                        .cert-watermark {
+                            position: absolute;
+                            top: 50%; left: 50%;
+                            transform: translate(-50%, -50%);
+                            opacity: 0.04;
+                            font-size: 70px;
+                            font-weight: bold;
+                            color: var(--cert-border);
+                            white-space: nowrap;
+                            pointer-events: none;
+                            font-family: 'Cinzel', serif;
+                        }
+                        
+                        .cert-logo-watermark {
+                            position: absolute;
+                            top: 50%; left: 50%;
+                            transform: translate(-50%, -50%);
+                            pointer-events: none;
+                            background-size: contain;
+                            background-repeat: no-repeat;
+                            background-position: center;
+                        }
+                        
+                        .cert-pattern {
+                            position: absolute;
+                            top: 0; left: 0; right: 0; bottom: 0;
+                            opacity: 0.03;
+                            background-image: 
+                                radial-gradient(circle at 15% 15%, var(--cert-border) 1px, transparent 1px),
+                                radial-gradient(circle at 85% 85%, var(--cert-border) 1px, transparent 1px);
+                            background-size: 15mm 15mm;
+                            pointer-events: none;
+                        }
+                        
+                        .cert-header { text-align: center; margin-bottom: 5mm; position: relative; z-index: 1; }
+                        .cert-logo { width: 22mm; height: 22mm; object-fit: contain; margin-bottom: 3mm; }
+                        .cert-school-name { font-weight: 700; color: var(--cert-border); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2mm; font-family: 'Cinzel', serif; }
+                        .cert-school-address { font-size: 11px; color: #555; font-family: 'Roboto', sans-serif; }
+                        
+                        .cert-title { text-align: center; margin: 8mm 0; position: relative; }
+                        .cert-title h1 { font-family: 'Great Vibes', cursive; font-size: ${size === 'mini' ? '32px' : '42px'}; color: var(--cert-border); margin-bottom: 2mm; }
+                        .cert-title-line { width: 50%; height: 2px; background: linear-gradient(to right, transparent, var(--cert-accent), transparent); margin: 0 auto; }
+                        
+                        .cert-body { text-align: center; padding: 3mm 12mm; line-height: 1.8; font-size: 14px; position: relative; z-index: 1; }
+                        .cert-recipient { font-size: ${size === 'mini' ? '22px' : '26px'}; font-weight: 700; color: var(--cert-border); border-bottom: 2px solid var(--cert-accent); display: inline-block; padding: 0 8mm; margin: 2mm 0; font-family: 'Cinzel', serif; }
+                        
+                        .cert-details { margin: 6mm 0; text-align: left; font-family: 'Roboto', sans-serif; font-size: 13px; }
+                        .cert-details-row { display: flex; margin-bottom: 2mm; align-items: baseline; }
+                        .cert-details-label { min-width: 38mm; font-weight: 500; color: #555; }
+                        .cert-details-value { flex: 1; border-bottom: 1px dotted var(--cert-border); padding-bottom: 1mm; color: var(--cert-text); font-weight: 600; }
+                        
+                        .cert-message { font-style: italic; font-size: 13px; color: #444; margin: 6mm 0; padding: 4mm; background: rgba(212, 175, 55, 0.08); border-radius: 5px; line-height: 1.6; }
+                        
+                        .cert-date-place { text-align: center; margin-top: 8mm; font-size: 11px; color: #555; font-family: 'Roboto', sans-serif; }
+                        
+                        .cert-footer { display: flex; justify-content: space-between; margin-top: 12mm; padding: 0 8mm; position: relative; z-index: 1; }
+                        .cert-signature { text-align: center; min-width: 45mm; }
+                        .cert-signature-line { width: 45mm; height: 1px; background: var(--cert-text); margin: 12mm auto 2mm; }
+                        .cert-signature-title { font-size: 11px; font-weight: 600; color: var(--cert-text); }
+                        .cert-signature-name { font-size: 10px; color: #666; font-family: 'Roboto', sans-serif; }
+                        
+                        .cert-seal {
+                            position: absolute;
+                            bottom: 20mm; right: 20mm;
+                            width: 22mm; height: 22mm;
+                            border: 3px solid var(--cert-accent);
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 7px;
+                            text-align: center;
+                            color: var(--cert-accent);
+                            font-weight: bold;
+                            opacity: 0.6;
+                        }
+                        
+                        @media print {
+                            @page { size: ${size === 'mini' ? '180mm 130mm' : 'A4'}; margin: 0; }
+                            body { padding: 0; }
+                            .certificate { margin: 0; box-shadow: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${certClone.outerHTML}
+                    <script>
+                        window.onload = function() {
+                            setTimeout(function() {
+                                window.print();
+                                window.onafterprint = function() { window.close(); };
+                            }, 800);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+        }
+    </script>
+</body>
+</html>
